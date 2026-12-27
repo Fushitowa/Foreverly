@@ -32,8 +32,7 @@ function CustomerSite() {
     <header className="customer-header">
       <div className="customer-header-inner">
         <Link className="customer-brand" to="/" aria-label="Foreverly home">
-          <span className="customer-brand-seal" aria-hidden="true">F</span>
-          <span className="customer-brand-copy"><strong>Foreverly</strong><small>WEDDING PLANNING, WITH INTENTION</small></span>
+          <img className="customer-brand-logo" src="/foreverly-logo.png" alt="Foreverly wedding booking management system"/>
         </Link>
         <button className="customer-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="customer-navigation" onClick={() => setMenuOpen(open => !open)}>
           {menuOpen ? <X size={20}/> : <Menu size={20}/>}
@@ -58,7 +57,7 @@ function CustomerSite() {
 
     <footer className="customer-footer">
       <div className="customer-footer-inner">
-        <Link className="customer-footer-brand" to="/"><span className="customer-brand-seal" aria-hidden="true">F</span><span>Foreverly</span></Link>
+        <Link className="customer-footer-brand" to="/"><img className="customer-footer-logo" src="/foreverly-logo.png" alt="Foreverly"/></Link>
         <p>A thoughtful space for the day you’re dreaming of.</p>
         <nav aria-label="Footer navigation"><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/appointments">Appointments</Link></nav>
         <small>© {new Date().getFullYear()} Foreverly</small>

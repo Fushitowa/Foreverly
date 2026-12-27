@@ -53,7 +53,7 @@ export default function DashboardPage(){
         {activity.length?<div className="activity-list">{activity.map(item=><div className="activity-row" key={item.id}><span className="activity-dot"/><div><span>{item.message}</span><time dateTime={item.created_at}>{formatActivityDate(item.created_at)}</time></div></div>)}</div>:<p className="subtle-empty">Your recent planning updates will appear here.</p>}
       </article>
     </section>
-    <footer className="dashboard-footer"><div className="footer-seal">F</div><div className="footer-brand">Foreverly</div><div className="footer-meta">A thoughtful space for your once-in-a-lifetime day · Your plans are private</div></footer></>}
+    <footer className="dashboard-footer"><img className="dashboard-brand-logo" src="/foreverly-logo.png" alt="Foreverly"/><div className="footer-meta">A thoughtful space for your once-in-a-lifetime day · Your plans are private</div></footer></>}
   </main>
 }
 function Stat({icon:Icon,label,value,detail,progress}){return <article className="stat-card"><div className="stat-label"><Icon size={17}/><span>{label}</span></div><div className="stat-value">{value}</div><div className="stat-detail">{detail}</div>{progress!==undefined&&<div className="progress-track" aria-hidden="true"><div className="progress-fill" style={{width:`${progress||0}%`}}/></div>}</article>}
