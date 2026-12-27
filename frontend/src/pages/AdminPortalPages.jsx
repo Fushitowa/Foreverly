@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Activity, ArrowRight, CalendarCheck2, CalendarClock, CalendarHeart, CheckCircle2, Clock3, LoaderCircle, Mail, Moon, RefreshCw, Sun, UsersRound } from 'lucide-react';
+import { Activity, ArrowRight, CalendarCheck2, CalendarClock, CalendarDays, CalendarHeart, CheckCircle2, Clock3, LoaderCircle, Mail, Moon, RefreshCw, Settings, Sun, UsersRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { friendlyError } from '../lib/supabase';
 import { listAppointments } from '../services/plannerApi';

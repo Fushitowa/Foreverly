@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Eye, EyeOff, Heart, LoaderCircle, LogIn } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { friendlyError } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 
 export default function AuthPage() {
   const { signIn } = useAuth();
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -16,6 +18,7 @@ export default function AuthPage() {
     try {
       const { error: authError } = await signIn(email.trim(), password);
       if (authError) throw authError;
+      navigate('/', { replace: true });
     } catch (err) { setError(friendlyError(err)); }
     finally { setBusy(false); }
   }
