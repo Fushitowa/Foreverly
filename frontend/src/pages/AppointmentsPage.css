@@ -4,4 +4,5 @@
 .appointment-actions .appointment-reject:hover{border-color:#d6aaa6;background:#fbf0ef}
 .status-approved{border-color:#d3e0d4;background:#eef4ed;color:#57725e}
 .status-rejected{border-color:#eadbd5;background:#f8efea;color:#916d63}
+.appointment-client-details{display:flex;flex-direction:column;gap:5px;margin:0 0 16px;padding:12px 13px;border:1px solid #eadcc8;border-radius:6px;background:#fbf5eb}.appointment-client-details>span{color:#927a59;font-size:8px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}.appointment-client-details strong{color:#50331f;font:600 19px 'Cormorant Garamond',Georgia,serif}.appointment-client-details small{color:#8f8172;font-size:9px}
 @media(max-width:620px){.appointment-actions{flex-wrap:wrap;justify-content:flex-end}.appointment-actions>.button{padding:0 8px}.appointment-record-card{align-items:flex-start}}
