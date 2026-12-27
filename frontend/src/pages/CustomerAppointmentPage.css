@@ -37,6 +37,11 @@
 .customer-button-plum:hover{background:#58365a}
 .customer-button-quiet{border-color:#e8dfe0;background:#fff;color:#563e54}
 .customer-button-quiet:hover{border-color:#cdaec2;background:#fff9fc}
+.customer-site a.customer-button-light{color:#432344}
+.customer-site a.customer-button-plum{color:#fffaf5}
+.customer-site a.customer-button-quiet{color:#563e54}
+.customer-site a.customer-text-link{color:#75466e}
+.customer-site a.customer-text-link-light{color:#fffaf5}
 .customer-text-link{display:inline-flex;align-items:center;gap:8px;color:#75466e;text-decoration:none;font-size:11px;font-weight:600}
 .customer-text-link:hover{color:#a36b96}
 .customer-text-link-light{color:#fffaf5}
