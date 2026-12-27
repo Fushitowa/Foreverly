@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Activity, ArrowRight, BarChart3, CalendarCheck2, CalendarClock, CalendarDays, CalendarHeart, CheckCircle2, ChevronLeft, ChevronRight, Clock3, LoaderCircle, Mail, MapPin, Moon, RefreshCw, Settings, Sun, UsersRound } from 'lucide-react';
+import { Activity, ArrowRight, BarChart3, CalendarCheck2, CalendarClock, CalendarDays, CalendarHeart, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Download, LoaderCircle, Mail, MapPin, Moon, RefreshCw, Settings, Sun, UsersRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { friendlyError } from '../lib/supabase';
 import { listAppointments } from '../services/plannerApi';
@@ -153,39 +153,76 @@ function localDateKey(date) { return `${date.getFullYear()}-${String(date.getMon
 function parseLocalDate(value) { const [year, month, day] = value.split('-').map(Number); return new Date(year, month - 1, day); }
 export function AdminReportsPage() {
   const { appointments, loading, error, refresh } = useAppointments();
+  const [chartMetric, setChartMetric] = useState('requests');
+  const [chartMonths, setChartMonths] = useState(6);
   const statusNames = ['pending', 'approved', 'completed', 'rejected', 'cancelled'];
   const statusCounts = Object.fromEntries(statusNames.map(status => [status, appointments.filter(item => item.status === status).length]));
   const approvedTotal = statusCounts.approved + statusCounts.completed;
   const approvalRate = appointments.length ? Math.round((approvedTotal / appointments.length) * 100) : 0;
-  const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
-  const thisMonth = appointments.filter(item => item.appointment_date && new Date(`${item.appointment_date}T00:00:00`) >= monthStart).length;
-  const monthly = Array.from({ length: 6 }, (_, index) => {
-    const date = new Date(); date.setDate(1); date.setHours(0, 0, 0, 0); date.setMonth(date.getMonth() - (5 - index));
+  const now = new Date();
+  const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const thisMonth = appointments.filter(item => ['pending', 'approved', 'completed'].includes(item.status) && item.appointment_date?.startsWith(currentMonthKey)).length;
+  const monthly = Array.from({ length: chartMonths }, (_, index) => {
+    const date = new Date(now.getFullYear(), now.getMonth() - (chartMonths - 1 - index), 1);
     const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-    return { label: date.toLocaleDateString(undefined, { month: 'short' }), key, count: appointments.filter(item => item.appointment_date?.startsWith(key)).length };
+    const count = appointments.filter(item => chartMetric === 'requests'
+      ? (item.created_at || item.appointment_date || '').startsWith(key)
+      : ['pending', 'approved', 'completed'].includes(item.status) && item.appointment_date?.startsWith(key)).length;
+    return { label: date.toLocaleDateString(undefined, { month: 'short' }), key, count };
   });
   const maxCount = Math.max(...monthly.map(item => item.count), 1);
+  const chartTitle = chartMetric === 'requests' ? 'Requests submitted' : 'Appointments scheduled';
+  const exportReport = () => downloadReportCsv({ appointments, statusCounts, thisMonth, monthly, chartTitle });
 
   return <main className="admin-content">
     <PageIntro eyebrow="PERFORMANCE OVERVIEW" title="Reports" copy="Track request volume and appointment outcomes across Foreverly." icon={BarChart3}/>
     {error && <div className="admin-inline-error" role="alert">{error} <button onClick={refresh}>Try again</button></div>}
-    <div className="admin-section-title admin-report-heading"><div><span className="admin-eyebrow">YOUR BUSINESS AT A GLANCE</span><h2>Appointment insights</h2></div><button className="admin-refresh" onClick={refresh} disabled={loading}><RefreshCw size={15}/> Refresh</button></div>
+    <div className="admin-section-title admin-report-heading"><div><span className="admin-eyebrow">YOUR BUSINESS AT A GLANCE</span><h2>Appointment insights</h2></div><div className="admin-report-actions"><button className="admin-refresh" onClick={refresh} disabled={loading}><RefreshCw size={15}/> Refresh</button><button className="admin-report-export" onClick={exportReport} disabled={loading || !appointments.length}><Download size={15}/> Export CSV</button></div></div>
     <section className="admin-stat-grid admin-report-stats" aria-label="Appointment report summary">
       <AdminStat icon={CalendarHeart} label="Total requests" value={loading ? '—' : appointments.length} detail="All client submissions"/>
-      <AdminStat icon={CalendarClock} label="Scheduled this month" value={loading ? '—' : thisMonth} detail="Appointments on the calendar" tone="gold"/>
+      <AdminStat icon={CalendarClock} label="Scheduled this month" value={loading ? '—' : thisMonth} detail={`${new Date().toLocaleDateString(undefined, { month: 'long' })} appointment dates`} tone="gold"/>
       <AdminStat icon={CheckCircle2} label="Approved or completed" value={loading ? '—' : approvedTotal} detail={`${approvalRate}% of all requests`} tone="green"/>
       <AdminStat icon={Clock3} label="Awaiting review" value={loading ? '—' : statusCounts.pending} detail="Pending client requests" tone="neutral"/>
     </section>
     <section className="admin-report-grid">
-      <article className="admin-panel admin-report-chart"><div className="admin-panel-heading"><div><span className="admin-eyebrow">SCHEDULE ACTIVITY</span><h2>Last six months</h2></div><span className="admin-report-unit">Scheduled dates</span></div>
-        {loading ? <div className="admin-loading"><LoaderCircle size={20} className="spin"/>Loading report…</div> : <div className="admin-bars" role="img" aria-label="Scheduled appointments for the last six months">{monthly.map(item => <div className="admin-bar-column" key={item.key}><strong>{item.count}</strong><div className="admin-bar-track"><span style={{ height: `${item.count ? Math.max((item.count / maxCount) * 100, 5) : 0}%` }}/></div><small>{item.label}</small></div>)}</div>}
+      <article className="admin-panel admin-report-chart"><div className="admin-report-chart-heading"><div><span className="admin-eyebrow">REQUEST ACTIVITY</span><h2>{chartTitle}</h2><p>Monthly totals based on {chartMetric === 'requests' ? 'when clients submitted their request' : 'the appointment date they selected'}.</p></div><div className="admin-report-filters"><label><span>Measure</span><select value={chartMetric} onChange={event => setChartMetric(event.target.value)}><option value="requests">Requests submitted</option><option value="appointments">Appointment dates</option></select></label><label><span>Period</span><select value={chartMonths} onChange={event => setChartMonths(Number(event.target.value))}><option value={6}>6 months</option><option value={12}>12 months</option></select></label></div></div>
+        {loading ? <div className="admin-loading"><LoaderCircle size={20} className="spin"/>Loading report…</div> : <><div className="admin-chart-summary"><span><i className="admin-chart-legend-dot"/>{chartTitle}</span><strong>{monthly.reduce((sum, item) => sum + item.count, 0)} total in this period</strong></div><div className="admin-chart-viewport"><div className="admin-bars" style={{ '--admin-bars-count': monthly.length }} role="img" aria-label={`${chartTitle} by month for the last ${chartMonths} months`}>{monthly.map(item => <div className="admin-bar-column" key={item.key}><strong>{item.count}</strong><div className="admin-bar-track"><span style={{ height: `${item.count ? Math.max((item.count / maxCount) * 100, 7) : 0}%` }}>{item.count > 0 && <i/>}</span></div><small>{item.label}</small></div>)}</div>{monthly.every(item => item.count === 0) && <div className="admin-chart-empty"><BarChart3 size={18}/><span>No activity in this period yet</span></div>}</div></>}
       </article>
       <article className="admin-panel admin-report-status"><div className="admin-panel-heading"><div><span className="admin-eyebrow">BOOKING PIPELINE</span><h2>Request status</h2></div></div>
-        {loading ? <div className="admin-loading"><LoaderCircle size={20} className="spin"/>Loading report…</div> : <div className="admin-status-breakdown">{statusNames.map(status => <div className="admin-status-row" key={status}><span><i className={`admin-status-dot ${status}`}/>{status[0].toUpperCase() + status.slice(1)}</span><strong>{statusCounts[status]}</strong></div>)}</div>}
+        {loading ? <div className="admin-loading"><LoaderCircle size={20} className="spin"/>Loading report…</div> : <div className="admin-status-breakdown">{statusNames.map(status => { const share = appointments.length ? Math.round(statusCounts[status] / appointments.length * 100) : 0; return <div className="admin-status-row" key={status}><div className="admin-status-label"><span><i className={`admin-status-dot ${status}`}/>{status[0].toUpperCase() + status.slice(1)}</span><strong>{statusCounts[status]}</strong></div><div className="admin-status-meter" aria-label={`${share}% of requests`}><span className={status} style={{ width: `${share}%` }}/></div></div>; })}</div>}
       </article>
     </section>
     {!loading && !appointments.length && !error && <div className="admin-report-note"><BarChart3 size={16}/> Reports will fill in as clients submit appointment requests.</div>}
   </main>;
+}
+
+function downloadReportCsv({ appointments, statusCounts, thisMonth, monthly, chartTitle }) {
+  const rows = [
+    ['Foreverly appointment report'],
+    ['Generated', new Date().toLocaleString()],
+    [],
+    ['Summary', 'Count'],
+    ['Total requests', appointments.length],
+    ['Appointments scheduled this month', thisMonth],
+    ['Pending', statusCounts.pending],
+    ['Approved', statusCounts.approved],
+    ['Completed', statusCounts.completed],
+    ['Rejected', statusCounts.rejected],
+    ['Cancelled', statusCounts.cancelled],
+    [],
+    [chartTitle],
+    ['Month', 'Count'],
+    ...monthly.map(item => [item.key, item.count]),
+  ];
+  const csv = rows.map(row => row.map(value => `"${String(value ?? '').replaceAll('"', '""')}"`).join(',')).join('\r\n');
+  const blobUrl = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = blobUrl;
+  link.download = `foreverly-report-${localDateKey(new Date())}.csv`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
 }
 
 export function AdminSettingsPage({ user, theme, setTheme }) {
