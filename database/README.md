@@ -1,6 +1,6 @@
 # Supabase database
 
-The project uses Supabase Auth and PostgreSQL. Migration 001 is the existing vendor booking schema; migration 002 adds the private PlanifyHer wedding-planning workspace without dropping or rewriting existing booking records.
+The project uses Supabase Auth and PostgreSQL. Migration 001 is the existing vendor booking schema; migration 002 adds the private Foreverly wedding-planning workspace without dropping or rewriting existing booking records.
 
 ## Apply migrations
 
@@ -23,7 +23,7 @@ Migration 004 limits this installation to one administrator. If there is exactly
 
 Copy `frontend/.env.example` to `frontend/.env` and set the Supabase project URL and public anon key. The `.env` file is ignored by Git. Never expose a service-role key to the browser.
 
-Create the sole administrator account in the Supabase dashboard under Authentication → Users after applying migration 004. The admin portal is sign-in only; subsequent accounts are rejected by the database trigger. Customers use the separate public appointment page and do not need accounts. Existing PlanifyHer prototype records saved in this browser can be imported during onboarding; unchanged starter examples are skipped.
+Create the sole administrator account in the Supabase dashboard under Authentication → Users after applying migration 004. The admin portal is sign-in only; subsequent accounts are rejected by the database trigger. Customers use the separate public appointment page and do not need accounts. Existing prototype planner records saved in this browser can be imported during onboarding; unchanged starter examples are skipped.
 
 ## Local Supabase CLI
 

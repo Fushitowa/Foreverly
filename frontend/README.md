@@ -1,6 +1,6 @@
-# PlanifyHer – Wedding Command Center
+# Foreverly – Wedding Planning Workspace
 
-React and Vite frontend for the PlanifyHer wedding planning workspace. It uses Supabase Auth and the Supabase PostgREST client for persistent wedding data. The browser stores the Supabase session only; wedding records are read from and written to the database.
+React and Vite frontend for the Foreverly wedding planning workspace. It uses Supabase Auth and the Supabase PostgREST client for persistent wedding data. The browser stores the Supabase session only; wedding records are read from and written to the database.
 
 ## Run locally
 

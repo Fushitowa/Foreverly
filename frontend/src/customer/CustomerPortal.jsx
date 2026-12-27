@@ -22,7 +22,7 @@ function CustomerSite() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    document.title = `${pageTitles[location.pathname] || 'PlanifyHer'} | PlanifyHer`;
+    document.title = `${pageTitles[location.pathname] || 'Foreverly'} | Foreverly`;
     setMenuOpen(false);
     window.scrollTo(0, 0);
   }, [location.pathname]);
@@ -31,9 +31,9 @@ function CustomerSite() {
     <a className="customer-skip-link" href="#main-content">Skip to content</a>
     <header className="customer-header">
       <div className="customer-header-inner">
-        <Link className="customer-brand" to="/" aria-label="PlanifyHer home">
-          <span className="customer-brand-seal" aria-hidden="true">P</span>
-          <span className="customer-brand-copy"><strong>PlanifyHer</strong><small>WEDDING PLANNING, WITH INTENTION</small></span>
+        <Link className="customer-brand" to="/" aria-label="Foreverly home">
+          <span className="customer-brand-seal" aria-hidden="true">F</span>
+          <span className="customer-brand-copy"><strong>Foreverly</strong><small>WEDDING PLANNING, WITH INTENTION</small></span>
         </Link>
         <button className="customer-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="customer-navigation" onClick={() => setMenuOpen(open => !open)}>
           {menuOpen ? <X size={20}/> : <Menu size={20}/>}
@@ -58,10 +58,10 @@ function CustomerSite() {
 
     <footer className="customer-footer">
       <div className="customer-footer-inner">
-        <Link className="customer-footer-brand" to="/"><span className="customer-brand-seal" aria-hidden="true">P</span><span>PlanifyHer</span></Link>
+        <Link className="customer-footer-brand" to="/"><span className="customer-brand-seal" aria-hidden="true">F</span><span>Foreverly</span></Link>
         <p>A thoughtful space for the day you’re dreaming of.</p>
         <nav aria-label="Footer navigation"><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/appointments">Appointments</Link></nav>
-        <small>© {new Date().getFullYear()} PlanifyHer</small>
+        <small>© {new Date().getFullYear()} Foreverly</small>
       </div>
     </footer>
   </div>;

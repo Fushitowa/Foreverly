@@ -1,6 +1,6 @@
-# PlanifyHer Wedding Command Center
+# Foreverly Wedding Planner
 
-PlanifyHer is a React and Vite wedding planning workspace backed by Supabase. It includes a private admin planner and a separate public appointment request page.
+Foreverly is a React and Vite wedding planning workspace backed by Supabase. It includes a private admin planner and a separate public appointment request page.
 
 ## Project layout
 
