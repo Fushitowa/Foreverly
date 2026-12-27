@@ -1,34 +1,148 @@
-.customer-portal{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#e6d7c633,transparent 35%),linear-gradient(115deg,#fffaf2,#f9f4eb);color:var(--ink)}
-.customer-header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,7vw,100px);border-bottom:1px solid #e9ddce;background:#fffcf8}
-.customer-brand{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
-.customer-brand .brand-seal{width:42px;height:42px;margin:0;font-size:23px}
-.customer-brand>span:last-child{display:flex;flex-direction:column;gap:4px}
-.customer-brand strong{font:italic 600 24px/1 'Cormorant Garamond',Georgia,serif}
-.customer-brand small{color:#9e899a;font-size:8px;letter-spacing:1.6px}
-.customer-header-note{display:flex;align-items:center;gap:7px;color:#9b8a83;font:italic 15px 'Cormorant Garamond',Georgia,serif}
-.customer-header-note svg,.customer-footer svg{color:var(--gold)}
-.customer-content{width:min(760px,calc(100% - 34px));margin:0 auto;padding:54px 0 40px}
-.customer-intro{max-width:620px;margin:0 auto 25px;text-align:center}
-.customer-intro h1{margin:8px 0;color:#40283f;font:600 clamp(35px,6vw,50px)/1.02 'Cormorant Garamond',Georgia,serif}
-.customer-intro p{margin:0;color:#938782;font-size:12px;line-height:1.7}
-.customer-form,.customer-success{padding:30px;border:1px solid #ebe1d4;border-radius:11px;background:#fffdf9;box-shadow:0 10px 32px #4c3b3310}
-.customer-form-heading{display:flex;align-items:center;gap:9px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #eee5da;color:#96734c;font-size:10px;font-weight:700;letter-spacing:1.4px}
-.customer-form-heading svg{color:#a98451}
-.customer-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.customer-form-grid label{display:flex;flex-direction:column;gap:7px;color:#87745f;font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
-.customer-form-grid input,.customer-form-grid textarea{width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:5px;outline:none;background:#fff;color:var(--ink);font-size:12px;font-weight:400;letter-spacing:0;text-transform:none}
-.customer-form-grid textarea{padding:11px 12px;resize:vertical}
-.customer-form-grid input:focus,.customer-form-grid textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c49a6230}
+.customer-site{min-height:100vh;background:#fffaf5;color:#382b39}
+.customer-site a{color:inherit}
+.customer-site button{font:inherit}
+.customer-skip-link{position:fixed;z-index:100;top:10px;left:10px;padding:10px 14px;border-radius:5px;background:#fff;color:#321d38;transform:translateY(-150%)}
+.customer-skip-link:focus{transform:translateY(0)}
+.customer-header{position:sticky;z-index:40;top:0;border-bottom:1px solid #eee3df;background:rgba(255,252,249,.96);backdrop-filter:blur(14px)}
+.customer-header-inner{width:min(1240px,calc(100% - 48px));min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px;margin:0 auto}
+.customer-brand{display:inline-flex;align-items:center;gap:13px;text-decoration:none;flex:none}
+.customer-brand-seal{width:43px;height:43px;display:grid;place-items:center;border:1px solid #dca9c5;border-radius:50%;background:linear-gradient(145deg,#fff8fc,#e8c6d9);color:#462348;font:italic 600 24px 'Cormorant Garamond',Georgia,serif;box-shadow:inset 0 0 0 4px #fff8}
+.customer-brand-copy{display:flex;flex-direction:column;gap:4px}
+.customer-brand-copy strong{color:#432344;font:italic 600 25px/1 'Cormorant Garamond',Georgia,serif}
+.customer-brand-copy small{color:#9b7f94;font-size:8px;font-weight:600;letter-spacing:1.35px}
+.customer-nav{display:flex;align-items:center;gap:34px}
+.customer-nav>a{display:inline-flex;align-items:center;gap:7px;color:#655568;text-decoration:none;font-size:12px;font-weight:500;transition:color .18s}
+.customer-nav>a:hover,.customer-nav>a.active{color:#8c4f7d}
+.customer-nav>a.customer-nav-cta{min-height:42px;padding:0 17px;border:1px solid #432344;border-radius:4px;background:#432344;color:#fffaf5;font-size:11px;font-weight:600}
+.customer-nav>a.customer-nav-cta:hover{background:#58365a}
+.customer-menu-toggle{display:none;width:42px;height:42px;place-items:center;border:1px solid #eadfe4;border-radius:50%;background:#fff;color:#432344}
+.customer-main{min-height:60vh}
+.customer-home-hero{position:relative;min-height:590px;display:flex;align-items:center;overflow:hidden;background:#36283a;color:#fffaf5}
+.customer-home-image,.customer-home-shade{position:absolute;inset:0;width:100%;height:100%}
+.customer-home-image{object-fit:cover;object-position:center 43%}
+.customer-home-shade{background:linear-gradient(90deg,rgba(33,25,35,.87) 0%,rgba(37,27,39,.72) 43%,rgba(44,31,40,.15) 100%),linear-gradient(0deg,rgba(35,25,37,.3),transparent 28%)}
+.customer-home-copy{position:relative;z-index:1;width:min(1240px,calc(100% - 48px));margin:0 auto;padding:90px 0 105px}
+.customer-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a77098;font-size:9px;font-weight:700;letter-spacing:1.8px;line-height:1.5}
+.customer-home-copy .customer-eyebrow{color:#e3c08c}
+.customer-home-copy h1{max-width:660px;margin:19px 0 15px;color:#fffaf5;font:600 clamp(48px,7vw,82px)/.96 'Cormorant Garamond',Georgia,serif;letter-spacing:-1.4px}
+.customer-home-copy>p{max-width:520px;margin:0;color:#f3e9e7;font-size:15px;line-height:1.8}
+.customer-home-actions{display:flex;align-items:center;gap:25px;margin-top:29px}
+.customer-button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 19px;border:1px solid transparent;border-radius:4px;text-decoration:none;font-size:11px;font-weight:600;transition:transform .18s,background .18s,border-color .18s,color .18s;cursor:pointer}
+.customer-button:hover{transform:translateY(-1px)}
+.customer-button:focus-visible,.customer-nav a:focus-visible,.customer-footer a:focus-visible,.customer-text-link:focus-visible{outline:3px solid #d4a2c4;outline-offset:3px}
+.customer-button:disabled{cursor:not-allowed;opacity:.62;transform:none}
+.customer-button-light{background:#fffaf5;color:#432344}
+.customer-button-light:hover{background:#f4e8ee}
+.customer-button-plum{background:#432344;color:#fffaf5}
+.customer-button-plum:hover{background:#58365a}
+.customer-button-quiet{border-color:#e8dfe0;background:#fff;color:#563e54}
+.customer-button-quiet:hover{border-color:#cdaec2;background:#fff9fc}
+.customer-text-link{display:inline-flex;align-items:center;gap:8px;color:#75466e;text-decoration:none;font-size:11px;font-weight:600}
+.customer-text-link:hover{color:#a36b96}
+.customer-text-link-light{color:#fffaf5}
+.customer-text-link-light:hover{color:#f1d2e4}
+.customer-hero-caption{position:absolute;right:max(24px,calc((100vw - 1240px)/2));bottom:27px;display:flex;align-items:center;gap:8px;color:#fff8f0;font-size:10px;letter-spacing:.4px}
+.customer-hero-caption svg{color:#e7c592}
+.customer-section{width:min(1140px,calc(100% - 48px));margin:0 auto;padding:95px 0}
+.customer-section-heading{max-width:680px;margin:0 auto 42px;text-align:center}
+.customer-section-heading h2,.customer-feature-copy h2,.customer-about-story h2,.customer-contact-copy h2,.customer-cta-band h2{margin:12px 0;color:#432344;font:600 clamp(34px,4.2vw,51px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.4px}
+.customer-section-heading p,.customer-feature-copy>p,.customer-about-story p,.customer-contact-copy>p{margin:0;color:#766a72;font-size:13px;line-height:1.85}
+.customer-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.customer-step{min-height:198px;padding:25px 24px;border:1px solid #eee2df;border-radius:8px;background:#fffdfb;box-shadow:0 8px 25px #4b34400a}
+.customer-step-number{display:inline-block;color:#b1789d;font:italic 19px 'Cormorant Garamond',Georgia,serif}
+.customer-step h3,.customer-value-card h3,.customer-contact-card h3{margin:13px 0 8px;color:#432344;font:600 22px/1.1 'Cormorant Garamond',Georgia,serif}
+.customer-step p,.customer-value-card p,.customer-contact-card p{margin:0;color:#827780;font-size:11px;line-height:1.8}
+.customer-home-feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,7vw,94px);padding-top:20px;padding-bottom:105px}
+.customer-feature-image-wrap{position:relative;min-height:410px;overflow:hidden;border-radius:9px;background:#eee4df}
+.customer-feature-image-wrap:after{position:absolute;inset:14px;border:1px solid #ffffff9c;border-radius:4px;content:'';pointer-events:none}
+.customer-feature-image-wrap img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.customer-feature-copy h2{max-width:480px}
+.customer-feature-copy>p{max-width:475px}
+.customer-feature-copy ul{display:grid;gap:12px;margin:24px 0;padding:0;list-style:none}
+.customer-feature-copy li{display:flex;align-items:center;gap:10px;color:#5e5160;font-size:11px}
+.customer-feature-copy li svg{flex:none;color:#a36e92}
+.customer-cta-band{padding:72px 24px 78px;background:#f5edf1;text-align:center}
+.customer-cta-band h2{margin:9px 0}
+.customer-cta-band p{max-width:560px;margin:0 auto 24px;color:#766a72;font-size:12px;line-height:1.75}
+.customer-inner-page{padding-bottom:85px}
+.customer-page-hero{width:min(850px,calc(100% - 40px));margin:0 auto;padding:76px 0 42px;text-align:center}
+.customer-page-hero h1{margin:13px auto 13px;color:#432344;font:600 clamp(42px,6vw,66px)/.98 'Cormorant Garamond',Georgia,serif;letter-spacing:-.7px}
+.customer-page-hero>p{max-width:625px;margin:0 auto;color:#766a72;font-size:13px;line-height:1.8}
+.customer-about-story{display:grid;grid-template-columns:220px minmax(0,650px);justify-content:center;align-items:start;gap:55px;padding-top:52px}
+.customer-story-mark{width:174px;height:174px;display:grid;place-items:center;border:1px solid #dfc6d5;border-radius:50%;outline:1px solid #efe1e9;outline-offset:9px;background:radial-gradient(circle at 35% 30%,#fff9fc,#ead4e1);color:#543551;font:italic 600 98px 'Cormorant Garamond',Georgia,serif}
+.customer-about-story h2{margin-top:11px}
+.customer-about-story p+p{margin-top:13px}
+.customer-values-section{padding-top:45px;padding-bottom:85px}
+.customer-values-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.customer-value-card{padding:25px 23px;border:1px solid #eee2df;border-radius:7px;background:#fffdfb}
+.customer-value-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid #ead8e2;border-radius:50%;background:#f8eef3;color:#9b6286}
+.customer-contact-layout{width:min(1040px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:65px;margin:0 auto;padding:25px 0 45px}
+.customer-contact-copy{padding:13px 0}
+.customer-contact-copy h2{margin-top:12px}
+.customer-contact-copy>p{margin-bottom:23px}
+.customer-contact-cards{display:grid;gap:12px}
+.customer-contact-card{display:flex;align-items:flex-start;gap:15px;padding:19px;border:1px solid #eee2df;border-radius:7px;background:#fffdfb}
+.customer-contact-card .customer-value-icon{flex:none;width:39px;height:39px}
+.customer-contact-card h3{margin:1px 0 5px;font-size:20px}
+.customer-contact-note{width:min(1040px,calc(100% - 48px));margin:0 auto;padding:18px 20px;border-left:2px solid #bd8ca8;background:#f7f0f3}
+.customer-contact-note p{margin:6px 0 0;color:#66576a;font-size:11px;line-height:1.7}
+.customer-appointment-page{padding-bottom:90px}
+.customer-appointment-intro{padding-top:54px;padding-bottom:32px}
+.customer-breadcrumb{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px;color:#a2939e;font-size:10px}
+.customer-breadcrumb a{display:inline-flex;align-items:center;gap:5px;color:#795676;text-decoration:none}
+.customer-breadcrumb a:hover{text-decoration:underline}
+.customer-appointment-layout{width:min(1160px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,1.48fr) minmax(290px,.72fr);align-items:start;gap:24px;margin:0 auto}
+.customer-form,.customer-next-steps{border:1px solid #eee2df;border-radius:8px;background:#fffdfb;box-shadow:0 10px 32px #4b34400b}
+.customer-form{padding:clamp(22px,3.5vw,38px)}
+.customer-form-heading{display:flex;align-items:center;gap:13px;margin-bottom:25px;padding-bottom:19px;border-bottom:1px solid #eee5e6}
+.customer-form-heading-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #ead8e2;border-radius:50%;background:#f8eef3;color:#94658a}
+.customer-form-heading h2{margin:3px 0 0;color:#432344;font:600 27px/1 'Cormorant Garamond',Georgia,serif}
+.customer-required-note{margin-left:auto;color:#948994;font-size:10px}
+.customer-required{color:#9a547d}
+.customer-optional{margin-left:4px;color:#998d96;font-size:9px;font-weight:400;letter-spacing:0;text-transform:none}
+.customer-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 16px}
+.customer-form-grid label{display:flex;flex-direction:column;gap:8px;color:#625464;font-size:10px;font-weight:700;letter-spacing:.35px}
+.customer-form-grid input,.customer-form-grid textarea{width:100%;min-height:47px;padding:0 13px;border:1px solid #e9dfe4;border-radius:4px;outline:none;background:#fff;color:#382b39;font-size:12px;font-weight:400;letter-spacing:0;transition:border-color .15s,box-shadow .15s}
+.customer-form-grid input::placeholder,.customer-form-grid textarea::placeholder{color:#afa3aa}
+.customer-form-grid textarea{min-height:120px;padding:12px 13px;resize:vertical;line-height:1.6}
+.customer-form-grid input:focus,.customer-form-grid textarea:focus{border-color:#b77e9f;box-shadow:0 0 0 3px #b77e9f24}
 .customer-field-wide{grid-column:1/-1}
-.customer-optional{color:#a89c95;font-size:8px;font-weight:400;letter-spacing:0;text-transform:none}
-.customer-submit-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:22px;padding-top:18px;border-top:1px solid #eee5da}
-.customer-submit-row>span{color:#988b83;font-size:10px;line-height:1.5}
-.customer-submit-row .button{flex:none}
-.customer-form>.form-alert{margin-top:15px}
-.customer-form .form-alert+.customer-submit-row{border-top:0}
-.customer-success{display:flex;flex-direction:column;align-items:center;text-align:center}
-.customer-success-icon{width:48px;height:48px;display:grid;place-items:center;margin-bottom:16px;border-radius:50%;background:#eef4ed;color:#57725e}
-.customer-success h2{margin:8px 0;color:#40283f;font:600 31px 'Cormorant Garamond',Georgia,serif}
-.customer-success p{max-width:460px;margin:0 0 20px;color:#938782;font-size:12px;line-height:1.7}
-.customer-footer{display:flex;align-items:center;justify-content:center;gap:7px;padding:18px;color:#a89b94;font:italic 14px 'Cormorant Garamond',Georgia,serif}
-@media(max-width:600px){.customer-header{height:68px;padding:0 17px}.customer-brand .brand-seal{width:37px;height:37px;font-size:20px}.customer-brand strong{font-size:21px}.customer-header-note{display:none}.customer-content{padding-top:35px}.customer-form,.customer-success{padding:22px 18px}.customer-form-grid{grid-template-columns:1fr;gap:13px}.customer-field-wide{grid-column:auto}.customer-submit-row{align-items:stretch;flex-direction:column}.customer-submit-row .button{width:100%}}
+.customer-form-alert{margin-top:16px;padding:12px 14px;border:1px solid #e9c7c2;border-radius:4px;background:#fff6f4;color:#8e4d4f;font-size:11px;line-height:1.6}
+.customer-submit-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:25px;padding-top:19px;border-top:1px solid #eee5e6}
+.customer-submit-row p{display:flex;align-items:flex-start;gap:8px;max-width:250px;margin:0;color:#837783;font-size:10px;line-height:1.6}
+.customer-submit-row p svg{flex:none;color:#8d9a86}
+.customer-appointment-aside{display:grid;gap:15px}
+.customer-appointment-photo{position:relative;height:190px;overflow:hidden;border-radius:7px;background:#ddd}
+.customer-appointment-photo:after{position:absolute;inset:0;background:linear-gradient(0deg,#281c28a6,transparent 65%);content:''}
+.customer-appointment-photo img{width:100%;height:100%;object-fit:cover}
+.customer-appointment-photo span{position:absolute;z-index:1;bottom:16px;left:17px;display:flex;align-items:center;gap:7px;color:white;font:italic 16px 'Cormorant Garamond',Georgia,serif}
+.customer-appointment-photo svg{color:#e9c1da}
+.customer-next-steps{padding:23px 22px}
+.customer-next-steps h2{margin:8px 0 20px;color:#432344;font:600 27px/1.05 'Cormorant Garamond',Georgia,serif}
+.customer-next-steps ol{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.customer-next-steps li{display:flex;align-items:flex-start;gap:11px}
+.customer-next-steps li>span{width:24px;height:24px;display:grid;place-items:center;flex:none;border:1px solid #ead8e2;border-radius:50%;background:#fbf3f7;color:#925d80;font-size:9px;font-weight:700}
+.customer-next-steps li strong{color:#514153;font-size:10px}
+.customer-next-steps li p{margin:4px 0 0;color:#8a7f87;font-size:10px;line-height:1.6}
+.customer-pending-note{display:flex;align-items:flex-start;gap:8px;margin:19px 0 0;padding-top:14px;border-top:1px solid #eee5e6;color:#7a6d77;font-size:9px;line-height:1.6}
+.customer-pending-note svg{flex:none;color:#a17a54}
+.customer-success{width:min(730px,calc(100% - 40px));display:flex;flex-direction:column;align-items:center;margin:10px auto 40px;padding:48px 30px;border:1px solid #eee2df;border-radius:8px;background:#fffdfb;text-align:center;box-shadow:0 10px 32px #4b34400b}
+.customer-success-icon{width:54px;height:54px;display:grid;place-items:center;margin-bottom:19px;border-radius:50%;background:#edf4ee;color:#59775e}
+.customer-success h2{margin:10px 0;color:#432344;font:600 clamp(29px,4vw,38px)/1.05 'Cormorant Garamond',Georgia,serif}
+.customer-success>p{max-width:510px;margin:0;color:#766a72;font-size:12px;line-height:1.8}
+.customer-success-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.customer-spin{animation:customer-spin .9s linear infinite}
+@keyframes customer-spin{to{transform:rotate(360deg)}}
+.customer-footer{border-top:1px solid #eee3df;background:#fffdfb}
+.customer-footer-inner{width:min(1240px,calc(100% - 48px));display:grid;grid-template-columns:1fr 1.4fr 1fr auto;align-items:center;gap:24px;margin:0 auto;padding:22px 0}
+.customer-footer-brand{display:inline-flex;align-items:center;gap:9px;color:#432344!important;text-decoration:none;font:italic 600 20px 'Cormorant Garamond',Georgia,serif}
+.customer-footer-brand .customer-brand-seal{width:30px;height:30px;font-size:17px}
+.customer-footer-inner>p{margin:0;color:#958894;font:italic 14px 'Cormorant Garamond',Georgia,serif}
+.customer-footer-inner nav{display:flex;gap:17px}
+.customer-footer-inner nav a{color:#716475;text-decoration:none;font-size:10px}
+.customer-footer-inner nav a:hover{color:#9a6288}
+.customer-footer-inner>small{color:#a79ba3;font-size:9px;white-space:nowrap}
+@media(max-width:900px){.customer-appointment-layout{grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:16px}.customer-form{padding:25px}.customer-footer-inner{grid-template-columns:1fr 1fr;row-gap:14px}.customer-footer-inner nav{justify-content:flex-end}}
+@media(max-width:700px){.customer-header-inner{width:calc(100% - 36px);min-height:70px}.customer-brand-seal{width:38px;height:38px;font-size:21px}.customer-brand-copy strong{font-size:22px}.customer-brand-copy small{font-size:7px;letter-spacing:1px}.customer-menu-toggle{display:grid}.customer-nav{position:absolute;top:calc(100% + 1px);right:0;left:0;display:none;align-items:stretch;gap:0;padding:8px 18px 17px;border-bottom:1px solid #eee3df;background:#fffdfb;box-shadow:0 12px 18px #4b34400b}.customer-nav.is-open{display:flex;flex-direction:column}.customer-nav>a{min-height:44px;padding:0 8px}.customer-nav>a.customer-nav-cta{justify-content:center;margin-top:7px}.customer-home-hero{min-height:540px}.customer-home-copy{width:calc(100% - 40px);padding:74px 0 95px}.customer-home-copy h1{max-width:520px;font-size:clamp(46px,12vw,68px)}.customer-home-copy>p{font-size:13px}.customer-home-actions{align-items:flex-start;flex-direction:column;gap:16px}.customer-hero-caption{right:20px;bottom:19px}.customer-section{width:calc(100% - 40px);padding:68px 0}.customer-steps,.customer-values-grid{grid-template-columns:1fr}.customer-step{min-height:unset}.customer-home-feature{grid-template-columns:1fr;gap:30px;padding-top:0}.customer-feature-image-wrap{min-height:300px}.customer-feature-copy h2{font-size:39px}.customer-cta-band{padding:55px 20px}.customer-page-hero{padding:56px 0 30px}.customer-page-hero h1{font-size:clamp(39px,10vw,55px)}.customer-about-story{grid-template-columns:1fr;gap:30px;padding-top:30px}.customer-story-mark{width:116px;height:116px;font-size:67px}.customer-contact-layout{width:calc(100% - 40px);grid-template-columns:1fr;gap:28px;padding-top:8px}.customer-contact-note{width:calc(100% - 40px)}.customer-appointment-layout{width:calc(100% - 32px);grid-template-columns:1fr}.customer-appointment-aside{grid-row:1}.customer-appointment-photo{height:180px}.customer-form{padding:22px 18px}.customer-form-grid{grid-template-columns:1fr;gap:15px}.customer-field-wide{grid-column:auto}.customer-submit-row{align-items:stretch;flex-direction:column}.customer-submit-row p{max-width:none}.customer-submit-row .customer-button{width:100%}.customer-footer-inner{width:calc(100% - 40px);grid-template-columns:1fr;justify-items:center;text-align:center}.customer-footer-inner nav{justify-content:center}.customer-footer-inner>p{font-size:13px}}
+@media(max-width:420px){.customer-brand{gap:9px}.customer-brand-copy small{max-width:165px}.customer-home-hero{min-height:510px}.customer-home-shade{background:linear-gradient(90deg,rgba(33,25,35,.86),rgba(37,27,39,.53)),linear-gradient(0deg,rgba(35,25,37,.3),transparent 28%)}.customer-button{padding:0 14px}.customer-success{padding:36px 20px}.customer-success-actions{width:100%;flex-direction:column}.customer-success-actions .customer-button{width:100%}}
+@media(prefers-reduced-motion:reduce){.customer-site *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

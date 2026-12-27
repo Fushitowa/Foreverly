@@ -29,7 +29,7 @@ npm run dev:admin
 npm run dev:customer
 ```
 
-The admin portal is at `http://localhost:5173`; the customer appointment page is at `http://localhost:5174`. Both use the same Supabase project configuration from `frontend/.env`. Their non-secret modes are selected by `frontend/.env.admin` and `frontend/.env.customer`.
+The admin portal is at `http://localhost:5173`; the customer site is at `http://localhost:5174`. The customer site opens on its home page, with About at `/about`, Contact at `/contact`, and the appointment request form at `/appointments`. Both apps use the same Supabase project configuration from `frontend/.env`. Their non-secret modes are selected by `frontend/.env.admin` and `frontend/.env.customer`.
 
 The administrator account must be created from the Supabase dashboard after applying the single-admin migration. The first signed-in session creates a personal wedding workspace; the admin can also open appointments without setting up that workspace. If legacy planner records exist in this browser, onboarding offers to import user-added or modified entries. Unchanged prototype examples are excluded and legacy browser data is left untouched.
 

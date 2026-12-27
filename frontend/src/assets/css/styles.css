@@ -1022,3 +1022,4 @@ button,a,.panel,.record-card,.stat-card{transition-duration:.2s}
   .celebration-card-actions .button{flex:1}
 }
 @media print{.add-celebration-button,.celebration-form-actions,.celebration-card-actions{display:none!important}}
+.app-startup{min-height:100vh;display:grid;place-items:center;background:#fffaf5;color:#432344;font:italic 18px 'Cormorant Garamond',Georgia,serif}
