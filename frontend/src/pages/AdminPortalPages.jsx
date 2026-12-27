@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Activity, ArrowRight, BarChart3, CalendarCheck2, CalendarClock, CalendarDays, CalendarHeart, CheckCircle2, Clock3, LoaderCircle, Mail, Moon, RefreshCw, Settings, Sun, UsersRound } from 'lucide-react';
+import { Activity, ArrowRight, BarChart3, CalendarCheck2, CalendarClock, CalendarDays, CalendarHeart, CheckCircle2, ChevronLeft, ChevronRight, Clock3, LoaderCircle, Mail, MapPin, Moon, RefreshCw, Settings, Sun, UsersRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { friendlyError } from '../lib/supabase';
 import { listAppointments } from '../services/plannerApi';
@@ -77,15 +77,67 @@ export function AdminClientsPage() {
 
 export function AdminCalendarPage() {
   const { appointments, loading, error, refresh } = useAppointments();
-  const upcoming = appointments.filter(item => ['pending', 'approved'].includes(item.status) && item.appointment_date >= today()).sort((a, b) => `${a.appointment_date}${a.appointment_time || ''}`.localeCompare(`${b.appointment_date}${b.appointment_time || ''}`));
-  return <main className="admin-content"><PageIntro eyebrow="SCHEDULE" title="Appointment calendar" copy="A clear view of pending requests and approved client appointments." icon={CalendarDays}/>
+  const [visibleMonth, setVisibleMonth] = useState(() => { const date = new Date(); return new Date(date.getFullYear(), date.getMonth(), 1); });
+  const [selectedDate, setSelectedDate] = useState(() => localDateKey(new Date()));
+  const todayKey = localDateKey(new Date());
+  const monthLabel = visibleMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const activeAppointments = appointments.filter(item => ['pending', 'approved', 'completed'].includes(item.status) && item.appointment_date);
+  const appointmentsByDate = activeAppointments.reduce((grouped, item) => {
+    (grouped[item.appointment_date] ||= []).push(item);
+    return grouped;
+  }, {});
+  Object.values(appointmentsByDate).forEach(dayItems => dayItems.sort((a, b) => `${a.appointment_time || '99:99'}${a.bride_name || ''}`.localeCompare(`${b.appointment_time || '99:99'}${b.bride_name || ''}`)));
+  const firstCell = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1 - visibleMonth.getDay());
+  const dates = Array.from({ length: 42 }, (_, index) => { const date = new Date(firstCell); date.setDate(firstCell.getDate() + index); return date; });
+  const selectedAppointments = appointmentsByDate[selectedDate] || [];
+  const selectedDateObject = parseLocalDate(selectedDate);
+  const changeMonth = (offset) => {
+    const next = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + offset, 1);
+    setVisibleMonth(next);
+    setSelectedDate(localDateKey(next));
+  };
+  const goToToday = () => {
+    const now = new Date();
+    setVisibleMonth(new Date(now.getFullYear(), now.getMonth(), 1));
+    setSelectedDate(localDateKey(now));
+  };
+
+  return <main className="admin-content">
+    <PageIntro eyebrow="SCHEDULE" title="Appointment calendar" copy="See every client appointment by date and keep the schedule in view." icon={CalendarDays}/>
     {error && <div className="admin-inline-error" role="alert">{error} <button onClick={refresh}>Try again</button></div>}
-    <section className="admin-panel admin-schedule-panel"><div className="admin-panel-heading"><div><span className="admin-eyebrow">UPCOMING</span><h2>Upcoming appointments</h2></div><Link to="/appointments">Manage requests <ArrowRight size={15}/></Link></div>
-      {loading ? <div className="admin-loading"><LoaderCircle size={20} className="spin"/>Loading schedule…</div> : upcoming.length ? <div className="admin-schedule-list">{upcoming.map(item => <article className="admin-schedule-item" key={item.id}><div className="admin-schedule-date"><strong>{new Date(`${item.appointment_date}T00:00:00`).toLocaleDateString(undefined, { day: '2-digit' })}</strong><span>{new Date(`${item.appointment_date}T00:00:00`).toLocaleDateString(undefined, { month: 'short' })}</span></div><div className="admin-schedule-copy"><strong>{coupleName(item)}</strong><span>{item.venue_name || 'Venue to be confirmed'}{item.appointment_time ? ` · ${formatTime(item.appointment_time)}` : ''}</span></div><Status status={item.status}/></article>)}</div> : <div className="admin-empty"><Clock3 size={22}/><strong>Your schedule is clear</strong><p>Upcoming client requests and approved appointments will appear here.</p></div>}
+    <section className="admin-calendar-layout">
+      <article className="admin-panel admin-calendar-panel">
+        <div className="admin-calendar-toolbar">
+          <div className="admin-calendar-month"><span className="admin-eyebrow">MONTH VIEW</span><h2>{monthLabel}</h2></div>
+          <div className="admin-calendar-controls"><button className="admin-calendar-today" onClick={goToToday}>Today</button><button className="admin-calendar-arrow" onClick={() => changeMonth(-1)} aria-label="Previous month"><ChevronLeft size={18}/></button><button className="admin-calendar-arrow" onClick={() => changeMonth(1)} aria-label="Next month"><ChevronRight size={18}/></button><button className="admin-refresh" onClick={refresh} disabled={loading}><RefreshCw size={15}/><span>Refresh</span></button></div>
+        </div>
+        <div className="admin-calendar-weekdays" aria-hidden="true">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => <span key={day}>{day}</span>)}</div>
+        {loading ? <div className="admin-loading admin-calendar-loading"><LoaderCircle size={20} className="spin"/>Loading calendar…</div> : <div className="admin-calendar-grid" aria-label={`${monthLabel} calendar`}>
+          {dates.map(date => {
+            const key = localDateKey(date);
+            const dayItems = appointmentsByDate[key] || [];
+            const inMonth = date.getMonth() === visibleMonth.getMonth();
+            const selected = key === selectedDate;
+            return <button key={key} type="button" className={`admin-calendar-day${inMonth ? '' : ' outside'}${key === todayKey ? ' today' : ''}${selected ? ' selected' : ''}${dayItems.length ? ' has-events' : ''}`} onClick={() => { if (!inMonth) setVisibleMonth(new Date(date.getFullYear(), date.getMonth(), 1)); setSelectedDate(key); }} aria-pressed={selected} aria-label={`${date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}, ${dayItems.length} appointments`}>
+              <span className="admin-calendar-day-number">{date.getDate()}</span>
+              <span className="admin-calendar-events">{dayItems.slice(0, 2).map(item => <span key={item.id} className={`admin-calendar-event ${item.status}`}><small>{item.appointment_time ? formatTime(item.appointment_time) : 'Time TBD'}</small><strong>{coupleName(item)}</strong></span>)}{dayItems.length > 2 && <span className="admin-calendar-more">+{dayItems.length - 2} more</span>}</span>
+              {dayItems.length > 0 && <span className="admin-calendar-mobile-count">{dayItems.length} {dayItems.length === 1 ? 'appointment' : 'appointments'}</span>}
+            </button>;
+          })}
+        </div>}
+        <div className="admin-calendar-legend"><span><i className="pending"/>Pending request</span><span><i className="approved"/>Approved appointment</span><span><i className="completed"/>Completed</span></div>
+      </article>
+      <aside className="admin-panel admin-day-panel">
+        <div className="admin-panel-heading"><div><span className="admin-eyebrow">DAY AGENDA</span><h2>{selectedDateObject.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</h2></div><span className="admin-day-count">{selectedAppointments.length}</span></div>
+        {loading ? <div className="admin-loading"><LoaderCircle size={18} className="spin"/>Loading appointments…</div> : selectedAppointments.length ? <div className="admin-day-list">{selectedAppointments.map(item => <article className="admin-day-appointment" key={item.id}><div className="admin-day-time"><Clock3 size={14}/><strong>{item.appointment_time ? formatTime(item.appointment_time) : 'Time to be confirmed'}</strong></div><h3>{coupleName(item)}</h3><p><MapPin size={13}/>{item.venue_name || 'Venue to be confirmed'}</p><Status status={item.status}/></article>)}</div> : <div className="admin-day-empty"><CalendarDays size={23}/><strong>No appointments on this date</strong><p>Choose a date with a marker to review its schedule.</p></div>}
+        <Link className="admin-calendar-manage" to="/appointments">Manage appointment requests <ArrowRight size={15}/></Link>
+      </aside>
     </section>
   </main>;
 }
 
+function localDateKey(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
+function parseLocalDate(value) { const [year, month, day] = value.split('-').map(Number); return new Date(year, month - 1, day); }
 export function AdminReportsPage() {
   const { appointments, loading, error, refresh } = useAppointments();
   const statusNames = ['pending', 'approved', 'completed', 'rejected', 'cancelled'];
