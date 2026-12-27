@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, CalendarHeart, Check, Clock3, Heart, LoaderCircle, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { createAppointmentRequest } from '../services/plannerApi';
@@ -55,7 +55,7 @@ export default function CustomerAppointmentPage() {
           <label>Email address <span className="customer-required">*</span><input name="contact_email" type="email" required maxLength={254} value={form.contact_email} onChange={updateField} autoComplete="email" placeholder="you@example.com"/></label>
           <label>Phone number <span className="customer-optional">Optional</span><input name="contact_phone" type="tel" maxLength={40} value={form.contact_phone} onChange={updateField} autoComplete="tel" placeholder="A number we can reach you at"/></label>
           <label>Preferred appointment date <span className="customer-required">*</span><input name="appointment_date" type="date" min={localToday()} required value={form.appointment_date} onChange={updateField}/></label>
-          <label>Preferred appointment time <span className="customer-required">*</span><input name="appointment_time" type="time" required value={form.appointment_time} onChange={updateField}/></label>
+          <div className="customer-time-group"><div className="customer-time-label">Preferred appointment time <span className="customer-required">*</span></div><TimePicker value={form.appointment_time} onChange={value => setForm(current => ({ ...current, appointment_time: value }))}/></div>
           <label className="customer-field-wide">Preferred venue <span className="customer-optional">Optional</span><input name="venue_name" maxLength={180} value={form.venue_name} onChange={updateField} placeholder="Venue or location, if you have one in mind"/></label>
           <label className="customer-field-wide">Anything else we should know? <span className="customer-optional">Optional</span><textarea name="notes" maxLength={4000} rows={5} value={form.notes} onChange={updateField} placeholder="Share a few details about what you’re planning"/></label>
         </div>
@@ -69,6 +69,50 @@ export default function CustomerAppointmentPage() {
       </aside>
     </div>}
   </main>;
+}
+
+function TimePicker({ value, onChange }) {
+  const [parts, setParts] = useState(() => timeToParts(value));
+  useEffect(() => setParts(timeToParts(value)), [value]);
+
+  function updatePart(name, nextValue) {
+    const next = { ...parts, [name]: nextValue };
+    setParts(next);
+    if (next.hour && next.minute && next.period) {
+      const hour = Number(next.hour) % 12 + (next.period === 'PM' ? 12 : 0);
+      onChange(`${String(hour).padStart(2, '0')}:${next.minute}`);
+    } else if (!nextValue) {
+      onChange('');
+    }
+  }
+
+  return <div className="customer-time-field">
+    <div className="customer-time-picker">
+      <select aria-label="Appointment hour" required value={parts.hour} onChange={event => updatePart('hour', event.target.value)}>
+        <option value="">Hour</option>
+        {Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, '0')).map(hour => <option value={hour} key={hour}>{hour}</option>)}
+      </select>
+      <select aria-label="Appointment minute" required value={parts.minute} onChange={event => updatePart('minute', event.target.value)}>
+        <option value="">Min</option>
+        {Array.from({ length: 60 }, (_, minute) => String(minute).padStart(2, '0')).map(minute => <option value={minute} key={minute}>{minute}</option>)}
+      </select>
+      <select aria-label="Appointment AM or PM" required value={parts.period} onChange={event => updatePart('period', event.target.value)}>
+        <option value="">AM/PM</option>
+        <option value="AM">AM</option>
+        <option value="PM">PM</option>
+      </select>
+      <Clock3 className="customer-time-icon" size={16} aria-hidden="true"/>
+    </div>
+    <span className="customer-time-help">Choose an hour, minute, and AM or PM.</span>
+  </div>;
+}
+
+function timeToParts(value) {
+  if (!/^\d{2}:\d{2}$/.test(value || '')) return { hour: '', minute: '', period: '' };
+  const [rawHour, minute] = value.split(':').map(Number);
+  const period = rawHour >= 12 ? 'PM' : 'AM';
+  const hour = rawHour % 12 || 12;
+  return { hour: String(hour).padStart(2, '0'), minute: String(minute).padStart(2, '0'), period };
 }
 
 function localToday() {
