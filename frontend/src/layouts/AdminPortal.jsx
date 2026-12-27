@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { BarChart3, CalendarDays, CalendarHeart, ChevronRight, Clock3, Heart, LayoutDashboard, LogOut, Menu, Settings, UsersRound, X } from 'lucide-react';
+import { BarChart3, CalendarDays, CalendarHeart, ChevronRight, Heart, LayoutDashboard, LogOut, Menu, Settings, UsersRound } from 'lucide-react';
 import AppointmentsPage from '../pages/AppointmentsPage';
-import { AdminDashboardPage, AdminClientsPage, AdminCalendarPage, AdminSettingsPage } from '../pages/AdminPortalPages';
+import { AdminDashboardPage, AdminClientsPage, AdminCalendarPage, AdminReportsPage, AdminSettingsPage } from '../pages/AdminPortalPages';
 import './AdminPortal.css';
 
 const links = [
@@ -10,6 +10,7 @@ const links = [
   { label: 'Appointments', to: '/appointments', icon: CalendarHeart },
   { label: 'Clients', to: '/clients', icon: UsersRound },
   { label: 'Calendar', to: '/calendar', icon: CalendarDays },
+  { label: 'Reports', to: '/reports', icon: BarChart3 },
 ];
 const titles = Object.fromEntries(links.map(item => [item.to, item.label]));
 titles['/settings'] = 'Settings';
@@ -55,6 +56,7 @@ export default function AdminPortal({ user, onSignOut }) {
         <Route path="/appointments" element={<AppointmentsPage/>}/>
         <Route path="/clients" element={<AdminClientsPage/>}/>
         <Route path="/calendar" element={<AdminCalendarPage/>}/>
+        <Route path="/reports" element={<AdminReportsPage/>}/>
         <Route path="/settings" element={<AdminSettingsPage user={user} theme={theme} setTheme={setTheme}/>}/>
         <Route path="*" element={<Navigate to="/" replace/>}/>
       </Routes>

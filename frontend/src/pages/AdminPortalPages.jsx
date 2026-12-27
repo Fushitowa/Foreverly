@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Activity, ArrowRight, CalendarCheck2, CalendarClock, CalendarDays, CalendarHeart, CheckCircle2, Clock3, LoaderCircle, Mail, Moon, RefreshCw, Settings, Sun, UsersRound } from 'lucide-react';
+import { Activity, ArrowRight, BarChart3, CalendarCheck2, CalendarClock, CalendarDays, CalendarHeart, CheckCircle2, Clock3, LoaderCircle, Mail, Moon, RefreshCw, Settings, Sun, UsersRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { friendlyError } from '../lib/supabase';
 import { listAppointments } from '../services/plannerApi';
@@ -83,6 +83,43 @@ export function AdminCalendarPage() {
     <section className="admin-panel admin-schedule-panel"><div className="admin-panel-heading"><div><span className="admin-eyebrow">UPCOMING</span><h2>Upcoming appointments</h2></div><Link to="/appointments">Manage requests <ArrowRight size={15}/></Link></div>
       {loading ? <div className="admin-loading"><LoaderCircle size={20} className="spin"/>Loading schedule…</div> : upcoming.length ? <div className="admin-schedule-list">{upcoming.map(item => <article className="admin-schedule-item" key={item.id}><div className="admin-schedule-date"><strong>{new Date(`${item.appointment_date}T00:00:00`).toLocaleDateString(undefined, { day: '2-digit' })}</strong><span>{new Date(`${item.appointment_date}T00:00:00`).toLocaleDateString(undefined, { month: 'short' })}</span></div><div className="admin-schedule-copy"><strong>{coupleName(item)}</strong><span>{item.venue_name || 'Venue to be confirmed'}{item.appointment_time ? ` · ${formatTime(item.appointment_time)}` : ''}</span></div><Status status={item.status}/></article>)}</div> : <div className="admin-empty"><Clock3 size={22}/><strong>Your schedule is clear</strong><p>Upcoming client requests and approved appointments will appear here.</p></div>}
     </section>
+  </main>;
+}
+
+export function AdminReportsPage() {
+  const { appointments, loading, error, refresh } = useAppointments();
+  const statusNames = ['pending', 'approved', 'completed', 'rejected', 'cancelled'];
+  const statusCounts = Object.fromEntries(statusNames.map(status => [status, appointments.filter(item => item.status === status).length]));
+  const approvedTotal = statusCounts.approved + statusCounts.completed;
+  const approvalRate = appointments.length ? Math.round((approvedTotal / appointments.length) * 100) : 0;
+  const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
+  const thisMonth = appointments.filter(item => item.appointment_date && new Date(`${item.appointment_date}T00:00:00`) >= monthStart).length;
+  const monthly = Array.from({ length: 6 }, (_, index) => {
+    const date = new Date(); date.setDate(1); date.setHours(0, 0, 0, 0); date.setMonth(date.getMonth() - (5 - index));
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    return { label: date.toLocaleDateString(undefined, { month: 'short' }), key, count: appointments.filter(item => item.appointment_date?.startsWith(key)).length };
+  });
+  const maxCount = Math.max(...monthly.map(item => item.count), 1);
+
+  return <main className="admin-content">
+    <PageIntro eyebrow="PERFORMANCE OVERVIEW" title="Reports" copy="Track request volume and appointment outcomes across Foreverly." icon={BarChart3}/>
+    {error && <div className="admin-inline-error" role="alert">{error} <button onClick={refresh}>Try again</button></div>}
+    <div className="admin-section-title admin-report-heading"><div><span className="admin-eyebrow">YOUR BUSINESS AT A GLANCE</span><h2>Appointment insights</h2></div><button className="admin-refresh" onClick={refresh} disabled={loading}><RefreshCw size={15}/> Refresh</button></div>
+    <section className="admin-stat-grid admin-report-stats" aria-label="Appointment report summary">
+      <AdminStat icon={CalendarHeart} label="Total requests" value={loading ? '—' : appointments.length} detail="All client submissions"/>
+      <AdminStat icon={CalendarClock} label="Scheduled this month" value={loading ? '—' : thisMonth} detail="Appointments on the calendar" tone="gold"/>
+      <AdminStat icon={CheckCircle2} label="Approved or completed" value={loading ? '—' : approvedTotal} detail={`${approvalRate}% of all requests`} tone="green"/>
+      <AdminStat icon={Clock3} label="Awaiting review" value={loading ? '—' : statusCounts.pending} detail="Pending client requests" tone="neutral"/>
+    </section>
+    <section className="admin-report-grid">
+      <article className="admin-panel admin-report-chart"><div className="admin-panel-heading"><div><span className="admin-eyebrow">SCHEDULE ACTIVITY</span><h2>Last six months</h2></div><span className="admin-report-unit">Scheduled dates</span></div>
+        {loading ? <div className="admin-loading"><LoaderCircle size={20} className="spin"/>Loading report…</div> : <div className="admin-bars" role="img" aria-label="Scheduled appointments for the last six months">{monthly.map(item => <div className="admin-bar-column" key={item.key}><strong>{item.count}</strong><div className="admin-bar-track"><span style={{ height: `${item.count ? Math.max((item.count / maxCount) * 100, 5) : 0}%` }}/></div><small>{item.label}</small></div>)}</div>}
+      </article>
+      <article className="admin-panel admin-report-status"><div className="admin-panel-heading"><div><span className="admin-eyebrow">BOOKING PIPELINE</span><h2>Request status</h2></div></div>
+        {loading ? <div className="admin-loading"><LoaderCircle size={20} className="spin"/>Loading report…</div> : <div className="admin-status-breakdown">{statusNames.map(status => <div className="admin-status-row" key={status}><span><i className={`admin-status-dot ${status}`}/>{status[0].toUpperCase() + status.slice(1)}</span><strong>{statusCounts[status]}</strong></div>)}</div>}
+      </article>
+    </section>
+    {!loading && !appointments.length && !error && <div className="admin-report-note"><BarChart3 size={16}/> Reports will fill in as clients submit appointment requests.</div>}
   </main>;
 }
 
